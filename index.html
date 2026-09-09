@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon51.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NUM">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060b14">
+    <title>Нумеролог PRO — Судьба, Имя, Прогнозы</title>
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            transition: background 0.6s ease, color 0.4s ease;
+            padding: 12px;
+            background: #0c0e1a;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .app-container {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 36px;
+            padding: 20px 16px 28px;
+            transition: background 0.6s ease, box-shadow 0.6s ease, border 0.4s ease;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            background: rgba(20, 22, 40, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ========== ТЕМЫ ========== */
+        .theme-moon body {
+            background: #0c0e1a;
+        }
+        .theme-moon .app-container {
+            background: rgba(20, 22, 40, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+        }
+        .theme-moon .text-main {
+            color: #f0eef8;
+        }
+        .theme-moon .text-secondary {
+            color: #c8cee0;
+        }
+        .theme-moon .text-muted {
+            color: #7a7f9e;
+        }
+        .theme-moon .card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .theme-moon .card-title {
+            color: #d4c8f0;
+        }
+        .theme-moon .card-desc {
+            color: #b8bdd6;
+        }
+        .theme-moon .divider {
+            background: #2f3352;
+        }
+        .theme-moon .number-big {
+            color: #d4c8f0;
+        }
+        .theme-moon .input-field {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e0e4f0;
+            border: 1px solid #2f3352;
+        }
+        .theme-moon .input-field:focus {
+            border-color: #6f5f9e;
+            outline: none;
+        }
+        .theme-moon .btn-primary {
+            background: #6f5f9e;
+            color: white;
+        }
+        .theme-moon .btn-primary:active {
+            background: #5a4a82;
+        }
+        .theme-moon .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #c8cee0;
+        }
+        .theme-moon .recommendation {
+            background: rgba(100, 80, 160, 0.15);
+            border-left: 3px solid #6f5f9e;
+        }
+        .theme-moon .badge {
+            background: rgba(100, 80, 160, 0.2);
+            color: #d4c8f0;
+        }
+        .theme-moon .matrix-cell {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .theme-moon .month-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .theme-sun body {
+            background: #f5f0e7;
+        }
+        .theme-sun .app-container {
+            background: rgba(255, 250, 240, 0.94);
+            border: 1px solid rgba(200, 180, 150, 0.25);
+            box-shadow: 0 20px 60px rgba(180, 150, 100, 0.15);
+        }
+        .theme-sun .text-main {
+            color: #3d382e;
+        }
+        .theme-sun .text-secondary {
+            color: #5a4e3a;
+        }
+        .theme-sun .text-muted {
+            color: #a99b82;
+        }
+        .theme-sun .card {
+            background: rgba(255, 235, 205, 0.25);
+            border: 1px solid rgba(200, 180, 150, 0.2);
+        }
+        .theme-sun .card-title {
+            color: #5a4a2e;
+        }
+        .theme-sun .card-desc {
+            color: #5a4e3a;
+        }
+        .theme-sun .divider {
+            background: #ddd2be;
+        }
+        .theme-sun .number-big {
+            color: #b8892c;
+        }
+        .theme-sun .input-field {
+            background: rgba(255, 245, 225, 0.5);
+            color: #3d382e;
+            border: 1px solid #ddd2be;
+        }
+        .theme-sun .input-field:focus {
+            border-color: #b8892c;
+            outline: none;
+        }
+        .theme-sun .btn-primary {
+            background: #b8892c;
+            color: white;
+        }
+        .theme-sun .btn-primary:active {
+            background: #a07624;
+        }
+        .theme-sun .btn-secondary {
+            background: rgba(200, 180, 150, 0.2);
+            color: #3d382e;
+        }
+        .theme-sun .recommendation {
+            background: rgba(200, 180, 150, 0.15);
+            border-left: 3px solid #b8892c;
+        }
+        .theme-sun .badge {
+            background: rgba(200, 180, 150, 0.2);
+            color: #5a4a2e;
+        }
+        .theme-sun .matrix-cell {
+            background: rgba(255, 245, 225, 0.3);
+            border: 1px solid rgba(200, 180, 150, 0.2);
+        }
+        .theme-sun .month-card {
+            background: rgba(255, 245, 225, 0.2);
+            border: 1px solid rgba(200, 180, 150, 0.15);
+        }
+
+        .theme-cloud body {
+            background: #d9d6d0;
+        }
+        .theme-cloud .app-container {
+            background: rgba(235, 232, 225, 0.94);
+            border: 1px solid rgba(180, 175, 165, 0.3);
+            box-shadow: 0 20px 60px rgba(120, 115, 100, 0.12);
+        }
+        .theme-cloud .text-main {
+            color: #3e3c36;
+        }
+        .theme-cloud .text-secondary {
+            color: #5a5446;
+        }
+        .theme-cloud .text-muted {
+            color: #99948a;
+        }
+        .theme-cloud .card {
+            background: rgba(200, 195, 185, 0.15);
+            border: 1px solid rgba(180, 175, 165, 0.2);
+        }
+        .theme-cloud .card-title {
+            color: #4a4438;
+        }
+        .theme-cloud .card-desc {
+            color: #4a4438;
+        }
+        .theme-cloud .divider {
+            background: #cbc6ba;
+        }
+        .theme-cloud .number-big {
+            color: #6a6556;
+        }
+        .theme-cloud .input-field {
+            background: rgba(235, 230, 220, 0.5);
+            color: #3e3c36;
+            border: 1px solid #cbc6ba;
+        }
+        .theme-cloud .input-field:focus {
+            border-color: #8f8a7e;
+            outline: none;
+        }
+        .theme-cloud .btn-primary {
+            background: #8f8a7e;
+            color: white;
+        }
+        .theme-cloud .btn-primary:active {
+            background: #757064;
+        }
+        .theme-cloud .btn-secondary {
+            background: rgba(180, 175, 165, 0.2);
+            color: #3e3c36;
+        }
+        .theme-cloud .recommendation {
+            background: rgba(180, 175, 165, 0.15);
+            border-left: 3px solid #8f8a7e;
+        }
+        .theme-cloud .badge {
+            background: rgba(180, 175, 165, 0.2);
+            color: #4a4438;
+        }
+        .theme-cloud .matrix-cell {
+            background: rgba(200, 195, 185, 0.15);
+            border: 1px solid rgba(180, 175, 165, 0.15);
+        }
+        .theme-cloud .month-card {
+            background: rgba(200, 195, 185, 0.12);
+            border: 1px solid rgba(180, 175, 165, 0.15);
+        }
+
+        /* ========== ШАПКА ========== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .theme-moon .header h1 {
+            color: #f0eef8;
+        }
+        .theme-sun .header h1 {
+            color: #3d382e;
+        }
+        .theme-cloud .header h1 {
+            color: #3e3c36;
+        }
+
+        .theme-toggles {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .theme-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 36px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.04);
+        }
+        .theme-btn:active {
+            transform: scale(0.92);
+        }
+
+        .theme-moon .theme-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: #c8cee0;
+        }
+        .theme-sun .theme-btn {
+            background: rgba(255, 215, 140, 0.20);
+            color: #7a6a4a;
+        }
+        .theme-cloud .theme-btn {
+            background: rgba(200, 195, 185, 0.30);
+            color: #5f5a4e;
+        }
+
+        .theme-btn.active-theme {
+            transform: scale(1.08);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .theme-moon .theme-btn.active-theme {
+            background: rgba(255, 215, 100, 0.25);
+            box-shadow: 0 0 0 2px #b8b0d8;
+        }
+        .theme-sun .theme-btn.active-theme {
+            background: rgba(255, 200, 80, 0.35);
+            box-shadow: 0 0 0 2px #b8954a;
+        }
+        .theme-cloud .theme-btn.active-theme {
+            background: rgba(180, 175, 165, 0.5);
+            box-shadow: 0 0 0 2px #8f8a7e;
+        }
+
+        /* ========== ОБЩИЕ СТИЛИ ========== */
+        .text-main {
+            transition: color 0.3s;
+        }
+        .text-secondary {
+            transition: color 0.3s;
+        }
+        .text-muted {
+            transition: color 0.3s;
+        }
+        .card {
+            border-radius: 28px;
+            padding: 16px 14px 14px;
+            transition: background 0.3s, border 0.3s;
+            margin-bottom: 10px;
+        }
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            transition: color 0.3s;
+        }
+        .card-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            transition: color 0.3s;
+        }
+        .divider {
+            height: 1px;
+            width: 100%;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        .number-big {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+        .number-label {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.6;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .input-field {
+            padding: 10px 14px;
+            border-radius: 20px;
+            border: 1px solid;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+            text-align: center;
+        }
+        .input-field:focus {
+            outline: none;
+            transform: scale(1.02);
+        }
+        .input-field::-webkit-outer-spin-button,
+        .input-field::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .input-field[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .btn-primary {
+            padding: 12px 24px;
+            border-radius: 36px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.3px;
+            width: 100%;
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            padding: 8px 14px;
+            border-radius: 36px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+        .btn-secondary:active {
+            transform: scale(0.94);
+        }
+
+        .recommendation {
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-top: 6px;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        /* ========== ВВОД ДАННЫХ ========== */
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .input-row .input-field {
+            flex: 1;
+            min-width: 55px;
+        }
+        .input-row .input-field.year {
+            flex: 1.5;
+        }
+
+        .name-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .name-input-row .input-field {
+            flex: 1;
+            min-width: 100px;
+            text-align: left;
+            padding-left: 14px;
+        }
+
+        /* ========== КВАДРАТ ПИФАГОРА (исправленный) ========== */
+        .matrix-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 8px -4px;
+            padding: 4px;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+            max-width: 340px;
+            margin: 0 auto;
+            min-width: 280px;
+        }
+
+        .matrix-cell {
+            border-radius: 14px;
+            padding: 8px 4px;
+            text-align: center;
+            transition: background 0.3s, border 0.3s;
+            min-height: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .matrix-cell .cell-number {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .matrix-cell .cell-label {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-top: 1px;
+            display: block;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .matrix-cell .cell-desc {
+            font-size: 10px;
+            opacity: 0.8;
+            margin-top: 2px;
+            line-height: 1.2;
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+
+        .matrix-details {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .matrix-details strong {
+            font-weight: 700;
+        }
+
+        .matrix-details .tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 2px 4px 2px 0;
+        }
+        .matrix-details .tag-strong {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+        }
+        .matrix-details .tag-weak {
+            background: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+        }
+        .theme-moon .matrix-details .tag-strong {
+            background: rgba(76, 175, 80, 0.2);
+            color: #81C784;
+        }
+        .theme-moon .matrix-details .tag-weak {
+            background: rgba(244, 67, 54, 0.15);
+            color: #ef9a9a;
+        }
+        .theme-sun .matrix-details .tag-strong {
+            background: rgba(76, 175, 80, 0.15);
+            color: #2E7D32;
+        }
+        .theme-sun .matrix-details .tag-weak {
+            background: rgba(244, 67, 54, 0.12);
+            color: #c62828;
+        }
+        .theme-cloud .matrix-details .tag-strong {
+            background: rgba(76, 175, 80, 0.15);
+            color: #33691E;
+        }
+        .theme-cloud .matrix-details .tag-weak {
+            background: rgba(244, 67, 54, 0.12);
+            color: #b71C1C;
+        }
+
+        /* ========== ОСТАЛЬНЫЕ БЛОКИ ========== */
+        .month-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .month-card {
+            border-radius: 18px;
+            padding: 10px 12px;
+            transition: background 0.3s, border 0.3s;
+        }
+        .month-card .month-name {
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .month-card .month-number {
+            font-size: 20px;
+            font-weight: 800;
+            display: inline-block;
+            margin-right: 4px;
+        }
+        .month-card .month-energy {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        .month-card .month-desc {
+            font-size: 12px;
+            line-height: 1.4;
+            margin-top: 3px;
+        }
+
+        .name-result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin: 6px 0;
+        }
+        .name-result-item {
+            text-align: center;
+            padding: 10px 6px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .name-result-item .number {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .name-result-item .label {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+        .name-result-item .desc {
+            font-size: 12px;
+            line-height: 1.3;
+            margin-top: 3px;
+            opacity: 0.8;
+        }
+
+        .result-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .result-grid-3 .item {
+            text-align: center;
+            padding: 10px 4px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .result-grid-3 .item .num {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .result-grid-3 .item .lbl {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+
+        /* ========== TABS ========== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex: 1;
+            min-width: 60px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #7a7f9e;
+        }
+        .tab-btn.active {
+            background: #6f5f9e;
+            color: white;
+        }
+        .tab-btn:active {
+            transform: scale(0.94);
+        }
+        .theme-sun .tab-btn.active {
+            background: #b8892c;
+            color: white;
+        }
+        .theme-cloud .tab-btn.active {
+            background: #8f8a7e;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ========== АДАПТИВ ========== */
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 16px 12px 20px;
+                border-radius: 28px;
+            }
+            .header h1 {
+                font-size: 20px;
+            }
+            .theme-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 17px;
+            }
+            .number-big {
+                font-size: 34px;
+            }
+            .input-row .input-field {
+                font-size: 14px;
+                padding: 8px 6px;
+                min-width: 45px;
+            }
+            .name-input-row .input-field {
+                font-size: 14px;
+                padding: 8px 10px;
+                min-width: 70px;
+            }
+            .matrix-grid {
+                max-width: 290px;
+                min-width: 240px;
+                gap: 3px;
+            }
+            .matrix-cell {
+                padding: 6px 3px;
+                min-height: 48px;
+                border-radius: 12px;
+            }
+            .matrix-cell .cell-number {
+                font-size: 18px;
+            }
+            .matrix-cell .cell-label {
+                font-size: 9px;
+            }
+            .matrix-cell .cell-desc {
+                font-size: 9px;
+            }
+            .month-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .month-card {
+                padding: 8px 10px;
+            }
+            .month-card .month-number {
+                font-size: 18px;
+            }
+            .month-card .month-name {
+                font-size: 12px;
+            }
+            .month-card .month-desc {
+                font-size: 11px;
+            }
+            .name-result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .name-result-item .number {
+                font-size: 24px;
+            }
+            .result-grid-3 .item .num {
+                font-size: 24px;
+            }
+            .tab-btn {
+                font-size: 12px;
+                padding: 6px 10px;
+                min-width: 50px;
+            }
+            .card {
+                padding: 14px 12px 12px;
+                border-radius: 24px;
+            }
+            .card-title {
+                font-size: 16px;
+            }
+            .card-desc {
+                font-size: 13px;
+            }
+            .btn-primary {
+                font-size: 15px;
+                padding: 10px 20px;
+            }
+            .matrix-details {
+                font-size: 13px;
+            }
+            .matrix-details .tag {
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .app-container {
+                padding: 12px 8px 16px;
+                border-radius: 24px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .theme-btn {
+                width: 28px;
+                height: 28px;
+                font-size: 15px;
+            }
+            .number-big {
+                font-size: 28px;
+            }
+            .input-row .input-field {
+                font-size: 13px;
+                padding: 6px 4px;
+                min-width: 38px;
+            }
+            .name-input-row .input-field {
+                font-size: 13px;
+                padding: 6px 8px;
+                min-width: 50px;
+            }
+            .matrix-grid {
+                max-width: 250px;
+                min-width: 200px;
+                gap: 2px;
+            }
+            .matrix-cell {
+                padding: 4px 2px;
+                min-height: 40px;
+                border-radius: 10px;
+            }
+            .matrix-cell .cell-number {
+                font-size: 16px;
+            }
+            .matrix-cell .cell-label {
+                font-size: 8px;
+            }
+            .matrix-cell .cell-desc {
+                font-size: 8px;
+            }
+            .month-grid {
+                grid-template-columns: 1fr;
+            }
+            .name-result-grid {
+                grid-template-columns: 1fr;
+            }
+            .result-grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .tab-btn {
+                font-size: 11px;
+                padding: 5px 8px;
+                min-width: 40px;
+            }
+            .card {
+                padding: 12px 10px 10px;
+                border-radius: 20px;
+            }
+            .card-title {
+                font-size: 15px;
+            }
+            .card-desc {
+                font-size: 12px;
+            }
+            .btn-primary {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        <!-- ====== ШАПКА ====== -->
+        <div class="header">
+            <h1>🔮 Нумеролог PRO</h1>
+            <div class="theme-toggles">
+                <button class="theme-btn" data-theme="moon" aria-label="Луна">🌙</button>
+                <button class="theme-btn" data-theme="sun" aria-label="Солнце">☀️</button>
+                <button class="theme-btn" data-theme="cloud" aria-label="Облачко">☁️</button>
+            </div>
+        </div>
+
+        <!-- ====== ВВОД ДАННЫХ ====== -->
+        <div class="card">
+            <div class="card-title">📅 Дата рождения</div>
+            <div class="input-row">
+                <input type="number" class="input-field" id="birthDay" min="1" max="31" placeholder="День" value="9">
+                <input type="number" class="input-field" id="birthMonth" min="1" max="12" placeholder="Месяц" value="9">
+                <input type="number" class="input-field year" id="birthYear" min="1900" max="2100" placeholder="Год" value="1970">
+            </div>
+            <div class="card-title" style="margin-top:10px;">📝 Ваше имя</div>
+            <div class="name-input-row">
+                <input type="text" class="input-field" id="firstName" placeholder="Имя" value="Игорь" style="flex:1;">
+                <input type="text" class="input-field" id="lastName" placeholder="Фамилия" value="Иванов" style="flex:1.2;">
+            </div>
+            <button class="btn-primary" id="analyzeBtn">🔮 Полный анализ</button>
+        </div>
+
+        <!-- ====== TABS ====== -->
+        <div class="tabs" id="tabsContainer">
+            <button class="tab-btn active" data-tab="personality">🧑 Личность</button>
+            <button class="tab-btn" data-tab="matrix">📊 Квадрат</button>
+            <button class="tab-btn" data-tab="name">📝 Имя</button>
+            <button class="tab-btn" data-tab="year">📆 Год</button>
+        </div>
+
+        <!-- ====== TAB: ЛИЧНОСТЬ ====== -->
+        <div class="tab-content active" id="tab-personality">
+            <div id="personalityResult"></div>
+        </div>
+
+        <!-- ====== TAB: КВАДРАТ ПИФАГОРА ====== -->
+        <div class="tab-content" id="tab-matrix">
+            <div id="matrixResult"></div>
+        </div>
+
+        <!-- ====== TAB: ИМЯ ====== -->
+        <div class="tab-content" id="tab-name">
+            <div id="nameResult"></div>
+        </div>
+
+        <!-- ====== TAB: ГОДОВОЙ ПРОГНОЗ ====== -->
+        <div class="tab-content" id="tab-year">
+            <div id="yearResult"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ============================================================
+            // 1. ЯДРО НУМЕРОЛОГИИ
+            // ============================================================
+            function sumDigits(num) {
+                return String(num).split('').reduce((s, d) => s + parseInt(d, 10), 0);
+            }
+
+            function reduceToSingle(num) {
+                while (num > 9 && num !== 11 && num !== 22 && num !== 33) {
+                    num = sumDigits(num);
+                }
+                return num;
+            }
+
+            function letterToNumber(letter) {
+                const map = {
+                    'а': 1,
+                    'б': 2,
+                    'в': 3,
+                    'г': 4,
+                    'д': 5,
+                    'е': 6,
+                    'ё': 7,
+                    'ж': 8,
+                    'з': 9,
+                    'и': 1,
+                    'й': 2,
+                    'к': 3,
+                    'л': 4,
+                    'м': 5,
+                    'н': 6,
+                    'о': 7,
+                    'п': 8,
+                    'р': 9,
+                    'с': 1,
+                    'т': 2,
+                    'у': 3,
+                    'ф': 4,
+                    'х': 5,
+                    'ц': 6,
+                    'ч': 7,
+                    'ш': 8,
+                    'щ': 9,
+                    'ъ': 1,
+                    'ы': 2,
+                    'ь': 3,
+                    'э': 4,
+                    'ю': 5,
+                    'я': 6,
+                    'a': 1,
+                    'b': 2,
+                    'c': 3,
+                    'd': 4,
+                    'e': 5,
+                    'f': 6,
+                    'g': 7,
+                    'h': 8,
+                    'i': 9,
+                    'j': 1,
+                    'k': 2,
+                    'l': 3,
+                    'm': 4,
+                    'n': 5,
+                    'o': 6,
+                    'p': 7,
+                    'q': 8,
+                    'r': 9,
+                    's': 1,
+                    't': 2,
+                    'u': 3,
+                    'v': 4,
+                    'w': 5,
+                    'x': 6,
+                    'y': 7,
+                    'z': 8
+                };
+                return map[letter.toLowerCase()] || 0;
+            }
+
+            function calculateNameNumber(name) {
+                const clean = name.replace(/[^а-яёa-z]/gi, '');
+                let sum = 0;
+                for (let char of clean) {
+                    sum += letterToNumber(char);
+                }
+                return reduceToSingle(sum);
+            }
+
+            function calculateVowels(name) {
+                const vowels = ['а', 'е', 'ё', 'и', 'о', 'у', 'ы', 'э', 'ю', 'я', 'a', 'e', 'i', 'o', 'u', 'y'];
+                let sum = 0;
+                for (let char of name.toLowerCase()) {
+                    if (vowels.includes(char)) {
+                        sum += letterToNumber(char);
+                    }
+                }
+                return reduceToSingle(sum);
+            }
+
+            function calculateConsonants(name) {
+                const vowels = ['а', 'е', 'ё', 'и', 'о', 'у', 'ы', 'э', 'ю', 'я', 'a', 'e', 'i', 'o', 'u', 'y'];
+                let sum = 0;
+                for (let char of name.toLowerCase()) {
+                    if (!vowels.includes(char) && char.match(/[а-яёa-z]/)) {
+                        sum += letterToNumber(char);
+                    }
+                }
+                return reduceToSingle(sum);
+            }
+
+            // ============================================================
+            // 2. ЗНАЧЕНИЯ ЧИСЕЛ
+            // ============================================================
+            function getNumberMeaning(num) {
+                const meanings = {
+                    1: {
+                        name: 'Единица',
+                        title: '🚀 Лидер и Первопроходец',
+                        desc: 'Вы — новатор, обладаете сильной волей и независимостью. Ваше предназначение — начинать новое, вдохновлять и вести за собой.',
+                        strengths: 'Инициатива, смелость, самостоятельность, творческое мышление.',
+                        weaknesses: 'Импульсивность, нетерпение, склонность к одиночеству.',
+                        karma: 'Урок — научиться работать в команде и принимать помощь.',
+                        purpose: 'Быть первопроходцем, создавать новые пути и проекты.'
+                    },
+                    2: {
+                        name: 'Двойка',
+                        title: '🕊️ Миротворец и Дипломат',
+                        desc: 'Вы — хранитель гармонии, обладаете тонкой интуицией и эмпатией. Ваше предназначение — объединять людей и создавать баланс.',
+                        strengths: 'Дипломатичность, чуткость, терпение, сотрудничество.',
+                        weaknesses: 'Неуверенность, зависимость от мнения других, избегание конфликтов.',
+                        karma: 'Урок — научиться отстаивать свои границы.',
+                        purpose: 'Создавать гармонию, поддерживать мир и понимание.'
+                    },
+                    3: {
+                        name: 'Тройка',
+                        title: '🎨 Творец и Вдохновитель',
+                        desc: 'Вы — источник радости и вдохновения. Ваше предназначение — самовыражаться и дарить свет другим.',
+                        strengths: 'Креативность, обаяние, оптимизм, коммуникабельность.',
+                        weaknesses: 'Поверхностность, разбросанность, склонность к драматизации.',
+                        karma: 'Урок — научиться дисциплине и завершать начатое.',
+                        purpose: 'Творить, вдохновлять и приносить радость.'
+                    },
+                    4: {
+                        name: 'Четвёрка',
+                        title: '🏛️ Строитель и Хранитель',
+                        desc: 'Вы — опора и фундамент. Ваше предназначение — создавать порядок, надёжность и стабильность.',
+                        strengths: 'Трудолюбие, организованность, честность, выдержка.',
+                        weaknesses: 'Консерватизм, упрямство, излишняя серьёзность.',
+                        karma: 'Урок — научиться гибкости и принятию перемен.',
+                        purpose: 'Строить крепкие основы, быть опорой для других.'
+                    },
+                    5: {
+                        name: 'Пятёрка',
+                        title: '🌍 Искатель и Путешественник',
+                        desc: 'Вы — свободолюбивый исследователь. Ваше предназначение — познавать мир и адаптироваться к изменениям.',
+                        strengths: 'Адаптивность, любопытство, общительность, смелость.',
+                        weaknesses: 'Непостоянство, импульсивность, нежелание брать обязательства.',
+                        karma: 'Урок — научиться стабильности и глубине.',
+                        purpose: 'Исследовать, открывать и вдохновлять других.'
+                    },
+                    6: {
+                        name: 'Шестёрка',
+                        title: '🏠 Хранитель и Заботливый',
+                        desc: 'Вы — опекун, обладаете любовью и ответственностью. Ваше предназначение — заботиться о близких и создавать уют.',
+                        strengths: 'Забота, ответственность, мудрость, преданность.',
+                        weaknesses: 'Склонность к контролю, чрезмерная опека, самопожертвование.',
+                        karma: 'Урок — научиться заботиться о себе.',
+                        purpose: 'Создавать гармонию в семье и сообществе.'
+                    },
+                    7: {
+                        name: 'Семёрка',
+                        title: '🔍 Мудрец и Аналитик',
+                        desc: 'Вы — глубокий мыслитель. Ваше предназначение — искать истину и передавать знания.',
+                        strengths: 'Анализ, интуиция, самодостаточность, мудрость.',
+                        weaknesses: 'Замкнутость, скептицизм, отстранённость.',
+                        karma: 'Урок — научиться открытости и доверию.',
+                        purpose: 'Познавать истину и делиться мудростью.'
+                    },
+                    8: {
+                        name: 'Восьмёрка',
+                        title: '👑 Стратег и Управитель',
+                        desc: 'Вы — прирождённый лидер и строитель империй. Ваше предназначение — управлять, создавать материальные ценности и влиять на мир.',
+                        strengths: 'Стратегия, выносливость, амбиции, управление ресурсами.',
+                        weaknesses: 'Склонность к диктатуре, переутомление, материализм.',
+                        karma: 'Урок — научиться использовать силу во благо.',
+                        purpose: 'Создавать системы, управлять и достигать величия.'
+                    },
+                    9: {
+                        name: 'Девятка',
+                        title: '🌱 Гуманист и Учитель',
+                        desc: 'Вы — альтруист с высокими идеалами. Ваше предназначение — служить миру и вдохновлять других на великие дела.',
+                        strengths: 'Сострадание, мудрость, щедрость, вдохновение.',
+                        weaknesses: 'Излишняя идеализация, самопожертвование, ранимость.',
+                        karma: 'Урок — научиться сохранять баланс между служением и личной жизнью.',
+                        purpose: 'Служить миру, вдохновлять и учить.'
+                    },
+                    11: {
+                        name: 'Одиннадцать',
+                        title: '🌟 Провидец (Мастер-число)',
+                        desc: 'Вы — духовный учитель и источник вдохновения. Ваша сила в интуиции и способности видеть глубже других.',
+                        strengths: 'Интуиция, вдохновение, духовность, харизма.',
+                        weaknesses: 'Незаземлённость, тревожность, давление ответственности.',
+                        karma: 'Урок — научиться воплощать идеи в реальность.',
+                        purpose: 'Быть проводником света и вдохновения.'
+                    },
+                    22: {
+                        name: 'Двадцать два',
+                        title: '🏗️ Архитектор (Мастер-число)',
+                        desc: 'Вы — строитель миров. Ваша сила в превращении грандиозных идей в материальную реальность.',
+                        strengths: 'Масштабное мышление, реализация, лидерство.',
+                        weaknesses: 'Перегрузка, излишний перфекционизм.',
+                        karma: 'Урок — научиться балансу между грандиозным и повседневным.',
+                        purpose: 'Строить системы и воплощать мечты.'
+                    },
+                    33: {
+                        name: 'Тридцать три',
+                        title: '💫 Наставник (Мастер-число)',
+                        desc: 'Вы — высший учитель и целитель. Ваша сила в безусловной любви и служении миру.',
+                        strengths: 'Сострадание, мудрость, служение, любовь.',
+                        weaknesses: 'Склонность к жертвенности, переутомление.',
+                        karma: 'Урок — научиться заботиться о своих потребностях.',
+                        purpose: 'Быть наставником и целителем.'
+                    }
+                };
+                return meanings[num] || meanings[8];
+            }
+
+            function getMonthMeaning(num) {
+                const map = {
+                    1: { emoji: '🚀', energy: 'Прорывная', desc: 'Месяц новых начинаний и смелых решений. Отлично для старта проектов.' },
+                    2: { emoji: '🕊️', energy: 'Гармоничная', desc: 'Месяц для сотрудничества, дипломатии и укрепления отношений.' },
+                    3: { emoji: '🎨', energy: 'Творческая', desc: 'Месяц вдохновения, самовыражения и радости. Отлично для творчества.' },
+                    4: { emoji: '🏛️', energy: 'Стабильная', desc: 'Месяц для плановой работы, завершения дел и укрепления основ.' },
+                    5: { emoji: '🌍', energy: 'Свободная', desc: 'Месяц для путешествий, перемен и новых впечатлений.' },
+                    6: { emoji: '🏠', energy: 'Заботливая', desc: 'Месяц для семьи, дома и заботы о близких.' },
+                    7: { emoji: '🔍', energy: 'Глубокая', desc: 'Месяц для размышлений, изучения и внутренней работы.' },
+                    8: { emoji: '👑', energy: 'Управляющая', desc: 'Месяц для управления, финансов и важных решений.' },
+                    9: { emoji: '🌱', energy: 'Завершающая', desc: 'Месяц для завершения дел, прощения и отпускания.' },
+                    11: { emoji: '🌟', energy: 'Провиденческая', desc: 'Месяц озарений, духовного роста и вдохновения.' },
+                    22: { emoji: '🏗️', energy: 'Созидательная', desc: 'Месяц для реализации грандиозных идей и строительства.' },
+                    33: { emoji: '💫', energy: 'Исцеляющая', desc: 'Месяц для служения, наставничества и исцеления.' }
+                };
+                return map[num] || map[8];
+            }
+
+            // ============================================================
+            // 3. КВАДРАТ ПИФАГОРА
+            // ============================================================
+            function buildPythagoreanSquare(day, month, year) {
+                const dateStr = String(day) + String(month) + String(year);
+                const digits = dateStr.split('').map(Number);
+
+                const counts = {};
+                for (let d of digits) {
+                    counts[d] = (counts[d] || 0) + 1;
+                }
+
+                const d = sumDigits(day);
+                const m = sumDigits(month);
+                const y = sumDigits(year);
+                const total = d + m + y;
+                const lifePath = reduceToSingle(total);
+                const extra2 = reduceToSingle(sumDigits(lifePath));
+
+                const allDigits = [...digits, ...String(lifePath).split('').map(Number), ...String(extra2).split('').map(
+                Number)];
+
+                const finalCounts = {};
+                for (let d of allDigits) {
+                    finalCounts[d] = (finalCounts[d] || 0) + 1;
+                }
+
+                const matrix = {};
+                for (let i = 1; i <= 9; i++) {
+                    matrix[i] = finalCounts[i] || 0;
+                }
+
+                const interpretations = {
+                    1: { name: 'Характер', desc: (c) => {
+                            if (c === 0) return 'Слабовольный, зависимый';
+                            if (c === 1) return 'Эгоистичный, но способен к саморазвитию';
+                            if (c === 2) return 'Уверенный, но может быть жёстким';
+                            if (c === 3) return 'Сильный характер, лидер';
+                            if (c >= 4) return 'Мощный, волевой, диктаторский';
+                        } },
+                    2: { name: 'Энергия', desc: (c) => {
+                            if (c === 0) return 'Низкая энергия, нуждается в подпитке';
+                            if (c === 1) return 'Средняя энергия, требует восстановления';
+                            if (c === 2) return 'Хорошая энергия, выносливость';
+                            if (c === 3) return 'Высокая энергия, экстрасенсорика';
+                            if (c >= 4) return 'Огромная энергия, магнетизм';
+                        } },
+                    3: { name: 'Интерес', desc: (c) => {
+                            if (c === 0) return 'Слабое любопытство, поверхностность';
+                            if (c === 1) return 'Умеренный интерес к знаниям';
+                            if (c === 2) return 'Хорошие способности, любознательность';
+                            if (c === 3) return 'Талант, точные науки';
+                            if (c >= 4) return 'Гениальность, многогранность';
+                        } },
+                    4: { name: 'Здоровье', desc: (c) => {
+                            if (c === 0) return 'Слабое здоровье, требует внимания';
+                            if (c === 1) return 'Среднее здоровье, нужен режим';
+                            if (c === 2) return 'Крепкое здоровье, выносливость';
+                            if (c === 3) return 'Отличное здоровье, долголетие';
+                            if (c >= 4) return 'Супер-здоровье, железное';
+                        } },
+                    5: { name: 'Логика', desc: (c) => {
+                            if (c === 0) return 'Слабая интуиция, нужны факты';
+                            if (c === 1) return 'Логика есть, но интуиция слаба';
+                            if (c === 2) return 'Хорошая интуиция и логика';
+                            if (c === 3) return 'Отличная интуиция, ясновидение';
+                            if (c >= 4) return 'Гениальная интуиция, пророчества';
+                        } },
+                    6: { name: 'Труд', desc: (c) => {
+                            if (c === 0) return 'Не любит физический труд';
+                            if (c === 1) return 'Умеренное трудолюбие';
+                            if (c === 2) return 'Трудолюбивый, мастер на все руки';
+                            if (c === 3) return 'Талантливый мастер, золотые руки';
+                            if (c >= 4) return 'Гениальный мастер, создатель';
+                        } },
+                    7: { name: 'Удача', desc: (c) => {
+                            if (c === 0) return 'Неудачливый, нужно трудиться';
+                            if (c === 1) return 'Удача бывает, но не всегда';
+                            if (c === 2) return 'Удачливый, везёт в жизни';
+                            if (c === 3) return 'Счастливчик, судьба благоволит';
+                            if (c >= 4) return 'Фаворит судьбы, великий талант';
+                        } },
+                    8: { name: 'Долг', desc: (c) => {
+                            if (c === 0) return 'Безответственный, живёт для себя';
+                            if (c === 1) return 'Ответственный, но может избегать';
+                            if (c === 2) return 'Добросовестный, надёжный';
+                            if (c === 3) return 'Высокая ответственность, лидер';
+                            if (c >= 4) return 'Мученик долга, альтруист';
+                        } },
+                    9: { name: 'Ум', desc: (c) => {
+                            if (c === 0) return 'Слабая память, нужны усилия';
+                            if (c === 1) return 'Средняя память и ум';
+                            if (c === 2) return 'Хороший ум, отличная память';
+                            if (c === 3) return 'Выдающийся ум, быстрая обучаемость';
+                            if (c >= 4) return 'Гениальный ум, энциклопедист';
+                        } }
+                };
+
+                const strong = [];
+                const weak = [];
+                for (let i = 1; i <= 9; i++) {
+                    if (finalCounts[i] >= 3) {
+                        strong.push(interpretations[i].name);
+                    } else if (finalCounts[i] === 0) {
+                        weak.push(interpretations[i].name);
+                    }
+                }
+
+                return { counts: finalCounts, interpretations, strong, weak };
+            }
+
+            // ============================================================
+            // 4. ГОДОВОЙ ПРОГНОЗ
+            // ============================================================
+            function getYearForecast(lifePath, year) {
+                const yearNumber = reduceToSingle(sumDigits(year));
+                const personalYear = reduceToSingle(lifePath + yearNumber);
+
+                const months = [];
+                const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь',
+                    'Ноябрь', 'Декабрь'
+                ];
+
+                for (let m = 1; m <= 12; m++) {
+                    const monthNum = reduceToSingle(m + personalYear);
+                    const meaning = getMonthMeaning(monthNum);
+                    months.push({
+                        month: m,
+                        name: monthNames[m - 1],
+                        number: monthNum,
+                        emoji: meaning.emoji,
+                        energy: meaning.energy,
+                        desc: meaning.desc
+                    });
+                }
+
+                return {
+                    yearNumber,
+                    personalYear,
+                    months
+                };
+            }
+
+            // ============================================================
+            // 5. DOM ЭЛЕМЕНТЫ
+            // ============================================================
+            const birthDay = document.getElementById('birthDay');
+            const birthMonth = document.getElementById('birthMonth');
+            const birthYear = document.getElementById('birthYear');
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+
+            const personalityResult = document.getElementById('personalityResult');
+            const matrixResult = document.getElementById('matrixResult');
+            const nameResult = document.getElementById('nameResult');
+            const yearResult = document.getElementById('yearResult');
+
+            const themeButtons = document.querySelectorAll('.theme-btn');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = {
+                personality: document.getElementById('tab-personality'),
+                matrix: document.getElementById('tab-matrix'),
+                name: document.getElementById('tab-name'),
+                year: document.getElementById('tab-year')
+            };
+
+            // ============================================================
+            // 6. ТЕМЫ
+            // ============================================================
+            function loadTheme() {
+                const saved = localStorage.getItem('numerologyProTheme');
+                let theme = saved || 'moon';
+                if (!['moon', 'sun', 'cloud'].includes(theme)) theme = 'moon';
+                applyTheme(theme);
+            }
+
+            function applyTheme(theme) {
+                document.body.classList.remove('theme-moon', 'theme-sun', 'theme-cloud');
+                document.body.classList.add('theme-' + theme);
+                themeButtons.forEach(btn => {
+                    btn.classList.remove('active-theme');
+                    if (btn.dataset.theme === theme) {
+                        btn.classList.add('active-theme');
+                    }
+                });
+                localStorage.setItem('numerologyProTheme', theme);
+            }
+
+            themeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    applyTheme(this.dataset.theme);
+                });
+            });
+
+            // ============================================================
+            // 7. TABS
+            // ============================================================
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    Object.keys(tabContents).forEach(key => {
+                        tabContents[key].classList.toggle('active', key === tab);
+                    });
+                });
+            });
+
+            // ============================================================
+            // 8. ОТРИСОВКА РЕЗУЛЬТАТОВ
+            // ============================================================
+            function renderPersonality(day, month, year) {
+                const d = sumDigits(day);
+                const m = sumDigits(month);
+                const y = sumDigits(year);
+                const total = d + m + y;
+                const lifePath = reduceToSingle(total);
+                const soul = reduceToSingle(day);
+                const personality = reduceToSingle(year);
+
+                const meaning = getNumberMeaning(lifePath);
+
+                let karmaItems = '';
+                const karmaList = meaning.karma.split('.').filter(s => s.trim());
+                karmaList.forEach(item => {
+                    if (item.trim()) {
+                        karmaItems += `<div style="padding:3px 0; font-size:14px; line-height:1.5;">• ${item.trim()}</div>`;
+                    }
+                });
+
+                personalityResult.innerHTML = `
+                    <div class="card">
+                        <div class="card-title">${meaning.title}</div>
+                        <div class="result-grid-3">
+                            <div class="item">
+                                <div class="num">${lifePath}</div>
+                                <div class="lbl">Число Судьбы</div>
+                            </div>
+                            <div class="item">
+                                <div class="num">${soul}</div>
+                                <div class="lbl">Число Души</div>
+                            </div>
+                            <div class="item">
+                                <div class="num">${personality}</div>
+                                <div class="lbl">Число Личности</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="card-desc">${meaning.desc}</div>
+                        <div class="divider"></div>
+                        <div style="font-weight:700; margin-bottom:3px; font-size:14px;">💪 Сильные стороны</div>
+                        <div style="font-size:14px; line-height:1.5;">${meaning.strengths}</div>
+                        <div style="font-weight:700; margin-top:6px; margin-bottom:3px; font-size:14px;">⚠️ Зоны роста</div>
+                        <div style="font-size:14px; line-height:1.5;">${meaning.weaknesses}</div>
+                        <div style="font-weight:700; margin-top:6px; margin-bottom:3px; font-size:14px;">🌀 Кармическая задача</div>
+                        ${karmaItems}
+                        <div style="font-weight:700; margin-top:6px; margin-bottom:3px; font-size:14px;">🎯 Предназначение</div>
+                        <div style="font-size:14px; line-height:1.5;">${meaning.purpose}</div>
+                    </div>
+                `;
+
+                return lifePath;
+            }
+
+            function renderMatrix(day, month, year) {
+                const matrix = buildPythagoreanSquare(day, month, year);
+                const counts = matrix.counts;
+                const interp = matrix.interpretations;
+
+                const cells = [
+                    { pos: 1, label: 'Характер' },
+                    { pos: 2, label: 'Энергия' },
+                    { pos: 3, label: 'Интерес' },
+                    { pos: 4, label: 'Здоровье' },
+                    { pos: 5, label: 'Логика' },
+                    { pos: 6, label: 'Труд' },
+                    { pos: 7, label: 'Удача' },
+                    { pos: 8, label: 'Долг' },
+                    { pos: 9, label: 'Ум' }
+                ];
+
+                let gridHtml = '<div class="matrix-wrapper"><div class="matrix-grid">';
+                cells.forEach(cell => {
+                    const count = counts[cell.pos] || 0;
+                    const desc = interp[cell.pos].desc(count);
+                    gridHtml += `
+                        <div class="matrix-cell">
+                            <div class="cell-number">${count}</div>
+                            <span class="cell-label">${cell.label}</span>
+                            <div class="cell-desc">${desc}</div>
+                        </div>
+                    `;
+                });
+                gridHtml += '</div></div>';
+
+                let detailsHtml = '<div class="matrix-details">';
+
+                if (matrix.strong.length > 0) {
+                    detailsHtml += `<div style="margin-bottom:4px;"><strong>💪 Сильные качества:</strong> `;
+                    matrix.strong.forEach(s => {
+                        detailsHtml += `<span class="tag tag-strong">${s}</span>`;
+                    });
+                    detailsHtml += `</div>`;
+                }
+
+                if (matrix.weak.length > 0) {
+                    detailsHtml += `<div><strong>⚠️ Требуют развития:</strong> `;
+                    matrix.weak.forEach(w => {
+                        detailsHtml += `<span class="tag tag-weak">${w}</span>`;
+                    });
+                    detailsHtml += `</div>`;
+                }
+
+                detailsHtml +=
+                    `<div style="font-size:11px; opacity:0.5; margin-top:6px;">Чем больше цифр в ячейке, тем сильнее выражено качество</div>`;
+                detailsHtml += '</div>';
+
+                matrixResult.innerHTML = `
+                    <div class="card">
+                        <div class="card-title">📊 Квадрат Пифагора</div>
+                        ${gridHtml}
+                        <div class="divider"></div>
+                        ${detailsHtml}
+                    </div>
+                `;
+            }
+
+            function renderName(first, last) {
+                const fullName = (first + last).trim();
+                if (!fullName) {
+                    nameResult.innerHTML = `
+                        <div class="card">
+                            <div class="card-title">📝 Анализ имени</div>
+                            <div class="card-desc">Введите имя и фамилию для анализа.</div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const nameNum = calculateNameNumber(fullName);
+                const soulNum = calculateVowels(fullName);
+                const personalityNum = calculateConsonants(fullName);
+                const expressionNum = reduceToSingle(nameNum + personalityNum);
+
+                const nameMeaning = getNumberMeaning(nameNum);
+                const soulMeaning = getNumberMeaning(soulNum);
+                const personalityMeaning = getNumberMeaning(personalityNum);
+                const expressionMeaning = getNumberMeaning(expressionNum);
+
+                nameResult.innerHTML = `
+                    <div class="card">
+                        <div class="card-title">📝 Нумерология имени: ${fullName}</div>
+                        <div class="name-result-grid">
+                            <div class="name-result-item">
+                                <div class="number">${nameNum}</div>
+                                <div class="label">Число Имени</div>
+                                <div class="desc">${nameMeaning.title}</div>
+                            </div>
+                            <div class="name-result-item">
+                                <div class="number">${soulNum}</div>
+                                <div class="label">Душевное Побуждение</div>
+                                <div class="desc">${soulMeaning.title}</div>
+                            </div>
+                            <div class="name-result-item">
+                                <div class="number">${personalityNum}</div>
+                                <div class="label">Число Личности</div>
+                                <div class="desc">${personalityMeaning.title}</div>
+                            </div>
+                            <div class="name-result-item">
+                                <div class="number">${expressionNum}</div>
+                                <div class="label">Число Экспрессии</div>
+                                <div class="desc">${expressionMeaning.title}</div>
+                            </div>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="card-title" style="font-size:15px;">Число Имени (${nameNum}) — ${nameMeaning.name}</div>
+                        <div class="card-desc">${nameMeaning.desc}</div>
+                        <div style="margin-top:6px; font-size:14px; line-height:1.5;">
+                            <strong>🔹 Душевное побуждение (${soulNum}):</strong> ${soulMeaning.desc}
+                        </div>
+                        <div style="margin-top:4px; font-size:14px; line-height:1.5;">
+                            <strong>🔹 Реализация в мире (${expressionNum}):</strong> ${expressionMeaning.desc}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function renderYear(lifePath, year) {
+                const forecast = getYearForecast(lifePath, year);
+
+                let monthHtml = '<div class="month-grid">';
+                forecast.months.forEach(m => {
+                    monthHtml += `
+                        <div class="month-card">
+                            <div>
+                                <span class="month-number">${m.number}</span>
+                                <span class="month-name">${m.emoji} ${m.name}</span>
+                            </div>
+                            <div class="month-energy">${m.energy}</div>
+                            <div class="month-desc">${m.desc}</div>
+                        </div>
+                    `;
+                });
+                monthHtml += '</div>';
+
+                const pyMeaning = getNumberMeaning(forecast.personalYear);
+
+                yearResult.innerHTML = `
+                    <div class="card">
+                        <div class="card-title">📆 Годовой прогноз на ${year}</div>
+                        <div class="result-grid-3">
+                            <div class="item">
+                                <div class="num">${forecast.yearNumber}</div>
+                                <div class="lbl">Число года</div>
+                            </div>
+                            <div class="item">
+                                <div class="num">${forecast.personalYear}</div>
+                                <div class="lbl">Ваш личный год</div>
+                            </div>
+                            <div class="item">
+                                <div class="num" style="font-size:16px;">${pyMeaning.name}</div>
+                                <div class="lbl">${pyMeaning.title}</div>
+                            </div>
+                        </div>
+                        <div class="recommendation">
+                            <strong>🌟 ${pyMeaning.title}</strong><br>
+                            ${pyMeaning.desc}
+                        </div>
+                        <div class="divider"></div>
+                        <div style="font-weight:700; margin-bottom:6px; font-size:14px;">📅 Прогноз по месяцам</div>
+                        ${monthHtml}
+                    </div>
+                `;
+            }
+
+            // ============================================================
+            // 9. ПОЛНЫЙ АНАЛИЗ
+            // ============================================================
+            function fullAnalysis() {
+                const day = parseInt(birthDay.value, 10) || 9;
+                const month = parseInt(birthMonth.value, 10) || 9;
+                const year = parseInt(birthYear.value, 10) || 1970;
+                const first = firstName.value.trim() || 'Игорь';
+                const last = lastName.value.trim() || 'Иванов';
+
+                if (day < 1 || day > 31 || month < 1 || month > 12 || year < 1900 || year > 2100) {
+                    alert('Пожалуйста, введите корректную дату рождения.');
+                    return;
+                }
+
+                localStorage.setItem('birthDay', day);
+                localStorage.setItem('birthMonth', month);
+                localStorage.setItem('birthYear', year);
+                localStorage.setItem('firstName', first);
+                localStorage.setItem('lastName', last);
+
+                const lifePath = renderPersonality(day, month, year);
+                renderMatrix(day, month, year);
+                renderName(first, last);
+
+                const currentYear = new Date().getFullYear();
+                renderYear(lifePath, currentYear);
+
+                tabBtns.forEach(b => b.classList.remove('active'));
+                document.querySelector('[data-tab="personality"]').classList.add('active');
+                Object.keys(tabContents).forEach(key => {
+                    tabContents[key].classList.toggle('active', key === 'personality');
+                });
+
+                document.querySelector('#tab-personality').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // ============================================================
+            // 10. ЗАГРУЗКА СОХРАНЁННЫХ ДАННЫХ
+            // ============================================================
+            function loadSavedData() {
+                const day = localStorage.getItem('birthDay');
+                const month = localStorage.getItem('birthMonth');
+                const year = localStorage.getItem('birthYear');
+                const first = localStorage.getItem('firstName');
+                const last = localStorage.getItem('lastName');
+
+                if (day) birthDay.value = parseInt(day, 10);
+                if (month) birthMonth.value = parseInt(month, 10);
+                if (year) birthYear.value = parseInt(year, 10);
+                if (first) firstName.value = first;
+                if (last) lastName.value = last;
+
+                fullAnalysis();
+            }
+
+            // ============================================================
+            // 11. СОБЫТИЯ
+            // ============================================================
+            analyzeBtn.addEventListener('click', fullAnalysis);
+
+            document.querySelectorAll('.input-field').forEach(input => {
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        fullAnalysis();
+                    }
+                });
+            });
+
+            // ============================================================
+            // 12. ИНИЦИАЛИЗАЦИЯ
+            // ============================================================
+            loadTheme();
+            loadSavedData();
+
+            console.log('🔮 Нумеролог PRO загружен. Игорь, матрица теперь отображается корректно!');
+        })();
+    </script>
+</body>
+</html>
