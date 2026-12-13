@@ -887,12 +887,11 @@
         }
     </style>
 
+
     <style>
-      .vf-feedback-section{max-width:560px;width:100%;margin:18px auto 28px;padding:18px 14px;border-radius:26px;background:rgba(20,22,40,.94);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 36px rgba(0,0,0,.25)}
-      .vf-feedback-section h2{color:#e8d8b5;font-size:20px;margin:0 0 7px;text-align:center}
-      .vf-feedback-section p{color:#b8bdd6;font-size:13px;line-height:1.5;text-align:center;margin:0 0 14px}
-      .vf-feedback-frame{display:block;width:100%;min-height:720px;border:0;border-radius:16px;background:#090b18}
-      @media(max-width:480px){.vf-feedback-section{padding:14px 10px;border-radius:20px}.vf-feedback-frame{min-height:760px}}
+      .vf-feedback-button{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;background:linear-gradient(135deg,#8066c9,#b06cc8);color:#fff;text-decoration:none;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 8px 26px rgba(75,48,130,.38);border:1px solid rgba(255,255,255,.22)}
+      .vf-feedback-button:active{transform:scale(.97)}
+      @media(max-width:380px){.vf-feedback-button{right:12px;bottom:12px;padding:12px 15px}}
     </style>
 
 </head>
@@ -1718,15 +1717,8 @@
         })();
     </script>
 
-    <section class="vf-feedback-section" id="feedback">
-      <h2>💬 Обратная связь</h2>
-      <p>Поделитесь впечатлениями о «Нумеролог PRO», сообщите об ошибке или предложите улучшение. Ваш отзыв поможет развивать программу.</p>
-      <iframe class="vf-feedback-frame"
-        src="https://vibefeedback.pages.dev/?project=s5LAeOi_fNGpql14H3GRk-9w#embed"
-        title="Обратная связь VibeFeedback"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </section>
 
+
+    <a class="vf-feedback-button" href="https://vibefeedback.pages.dev/?project=s5LAeOi_fNGpql14H3GRk-9w#embed" target="_blank" rel="noopener noreferrer" aria-label="Открыть обратную связь VibeFeedback">💬 Обратная связь</a>
 </body>
 </html>
