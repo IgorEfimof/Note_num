@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Нумеролог PRO — откройте язык чисел</title>
+  <desc id="desc">Рекламная иллюстрация приложения с золотой геометрией, звёздным небом и нумерологической матрицей.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080d20"/><stop offset=".55" stop-color="#17152f"/><stop offset="1" stop-color="#302044"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#b99b62" stop-opacity=".28"/><stop offset="1" stop-color="#b99b62" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".48" stop-color="#d8b46b"/><stop offset="1" stop-color="#9a7138"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292443" stop-opacity=".96"/><stop offset="1" stop-color="#17182d" stop-opacity=".96"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="920" cy="300" r="330" fill="url(#glow)"/>
+  <g fill="#f4dfae" opacity=".65">
+    <circle cx="80" cy="90" r="2"/><circle cx="190" cy="170" r="1.5"/><circle cx="360" cy="70" r="1.7"/><circle cx="520" cy="155" r="1.2"/><circle cx="710" cy="65" r="2"/><circle cx="1080" cy="90" r="1.5"/><circle cx="1130" cy="430" r="2"/><circle cx="760" cy="540" r="1.4"/><circle cx="130" cy="490" r="1.5"/><circle cx="460" cy="560" r="2"/>
+  </g>
+  <g stroke="#d7b879" stroke-opacity=".25" fill="none">
+    <path d="M75 310 L180 240 L270 310 L180 380 Z"/><path d="M75 310 L180 380 L270 310"/><circle cx="180" cy="310" r="112"/>
+    <path d="M845 55 L920 110 L995 55 M845 55 L920 0 L995 55"/>
+  </g>
+  <g transform="translate(860 315)">
+    <circle r="190" fill="#c6a05d" opacity=".08" filter="url(#shadow)"/>
+    <circle r="166" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity=".8"/>
+    <circle r="145" fill="none" stroke="#d8bd83" stroke-opacity=".35" stroke-dasharray="3 9"/>
+    <path d="M0 -166 L144 83 L-144 83 Z" fill="none" stroke="url(#gold)" stroke-width="1.3" opacity=".65"/>
+    <path d="M0 166 L144 -83 L-144 -83 Z" fill="none" stroke="url(#gold)" stroke-width="1.3" opacity=".65"/>
+    <g fill="url(#gold)" font-family="Georgia,serif" text-anchor="middle">
+      <text y="17" font-size="112" font-weight="bold">9</text>
+      <text y="55" font-size="13" letter-spacing="4">ЧИСЛО СУДЬБЫ</text>
+    </g>
+    <g fill="#f3dfb2" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">
+      <text x="0" y="-188">1</text><text x="162" y="7">3</text><text x="0" y="190">7</text><text x="-162" y="7">5</text>
+    </g>
+    <g fill="none" stroke="#d7b879" stroke-width="1">
+      <circle cx="0" cy="-166" r="5"/><circle cx="144" cy="83" r="5"/><circle cx="-144" cy="83" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(90 110)">
+    <text x="0" y="0" fill="#e1c27e" font-family="Arial,sans-serif" font-size="16" letter-spacing="5">ПРОСТРАНСТВО ЧИСЕЛ И СМЫСЛОВ</text>
+    <text x="0" y="105" fill="#fff8e9" font-family="Georgia,serif" font-size="76" font-weight="bold">Нумеролог</text>
+    <text x="0" y="178" fill="url(#gold)" font-family="Georgia,serif" font-size="86" font-weight="bold">PRO</text>
+    <path d="M0 215 H430" stroke="url(#gold)" stroke-width="2" opacity=".75"/>
+    <text x="0" y="270" fill="#e7e0d4" font-family="Arial,sans-serif" font-size="25">Откройте язык чисел.</text>
+    <text x="0" y="310" fill="#c5bdd0" font-family="Arial,sans-serif" font-size="20">Дата рождения · Имя · Квадрат Пифагора</text>
+    <text x="0" y="345" fill="#c5bdd0" font-family="Arial,sans-serif" font-size="20">Персональный годовой прогноз</text>
+    <g transform="translate(0 410)">
+      <rect width="255" height="58" rx="29" fill="url(#gold)"/>
+      <text x="127" y="37" fill="#211a29" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="middle" letter-spacing="1">ОТКРЫТЬ ПРОГРАММУ ↗</text>
+    </g>
+  </g>
+  <text x="90" y="590" fill="#c7b9a1" font-family="Arial,sans-serif" font-size="16">Разработчик: Игорь Ефимов  ·  Telegram: @IgEfR</text>
+  <text x="1110" y="590" fill="#c7b9a1" font-family="Arial,sans-serif" font-size="13" text-anchor="end">NOTE_NUM</text>
+</svg>
