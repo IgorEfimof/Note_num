@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="./index.html"><strong>✨ ОТКРЫТЬ ПРОГРАММУ</strong></a>
+  <a href="./app.html"><strong>✨ ОТКРЫТЬ ПРОГРАММУ</strong></a>
   &nbsp;·&nbsp;
   <a href="promo.html">Рекламная презентация</a>
 </p>
