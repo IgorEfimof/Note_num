@@ -889,9 +889,36 @@
 
 
     <style>
-      #vibefeedback-section{max-width:980px;margin:32px auto;padding:0 16px}
-      #vibefeedback-section iframe{display:block;width:100%;height:680px;min-height:640px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:#0b0f17}
-      @media(max-width:600px){#vibefeedback-section{margin:24px auto;padding:0 12px}#vibefeedback-section iframe{height:700px}}
+      /* VibeFeedback — компактная кнопка и окно, как в Dizainer */
+      .vf-num-open{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+      .theme-moon .vf-num-open{color:#c8cee0;background:rgba(255,255,255,.06)}
+      .theme-sun .vf-num-open{color:#7a6a4a;background:rgba(255,215,140,.20)}
+      .theme-cloud .vf-num-open{color:#5f5a4e;background:rgba(200,195,185,.30)}
+      .vf-num-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.62);backdrop-filter:blur(4px)}
+      .vf-num-backdrop.open{display:flex}
+      .vf-num-modal{width:100%;max-width:760px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:#171a2b;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 80px rgba(0,0,0,.45);color:#f0eef8}
+      .vf-num-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700}
+      .vf-num-close{width:34px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.08);color:inherit;font-size:20px;cursor:pointer}
+      .vf-num-body{padding:16px 18px;overflow-y:auto;min-height:0}
+      .vf-num-note{font-size:12px;line-height:1.55;color:#b8bdd6;margin-bottom:12px}
+      .vf-num-status,.vf-num-empty{font-size:13px;color:#b8bdd6;padding:10px 0}
+      .vf-num-refresh{border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.06);color:#e0e4f0;padding:8px 12px;font-size:12px;cursor:pointer;margin-bottom:12px}
+      .vf-num-list{display:grid;gap:10px;margin-bottom:18px}
+      .vf-num-post{padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.04)}
+      .vf-num-post-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+      .vf-num-kind{font-size:11px;font-weight:700;color:#d4c8f0;background:rgba(111,95,158,.25);padding:4px 9px;border-radius:20px}
+      .vf-num-date{font-size:11px;color:#8f94ad}
+      .vf-num-text{font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+      .vf-num-replies{border-top:1px solid rgba(255,255,255,.12);margin-top:10px;padding-top:9px;display:grid;gap:8px}
+      .vf-num-reply{font-size:12px;line-height:1.5;padding-left:10px;border-left:2px solid #81c784}
+      .vf-num-reply strong{display:block;color:#81c784;font-size:11px;margin-bottom:2px}
+      .vf-num-form{border-top:1px solid rgba(255,255,255,.12);padding-top:15px;display:grid;gap:9px}
+      .vf-num-form label{font-size:12px;font-weight:600;color:#c8cee0}
+      .vf-num-form select,.vf-num-form textarea,.vf-num-form input{width:100%;border:1px solid #3b405d;border-radius:9px;background:#101323;padding:10px;font-size:13px;color:#f0eef8}
+      .vf-num-form textarea{min-height:88px;resize:vertical}
+      .vf-num-submit{border:0;border-radius:9px;background:#6f5f9e;color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+      .vf-num-submit:disabled{opacity:.55;cursor:wait}
+      @media(max-width:600px){.vf-num-backdrop{padding:8px}.vf-num-modal{max-height:94vh}.vf-num-head{padding:12px}.vf-num-body{padding:12px}}
     </style>
 
 </head>
@@ -905,6 +932,7 @@
                 <button class="theme-btn" data-theme="moon" aria-label="Луна">🌙</button>
                 <button class="theme-btn" data-theme="sun" aria-label="Солнце">☀️</button>
                 <button class="theme-btn" data-theme="cloud" aria-label="Облачко">☁️</button>
+                <button class="vf-num-open" type="button" onclick="vfNumOpen()" aria-label="Обратная связь" title="Обратная связь">💬</button>
             </div>
         </div>
 
@@ -1718,14 +1746,145 @@
     </script>
 
 
+    <!-- VibeFeedback: общая лента и форма обратной связи, как в Dizainer -->
+    <div class="vf-num-backdrop" id="vfNumModal" role="dialog" aria-modal="true" aria-labelledby="vfNumTitle">
+      <div class="vf-num-modal">
+        <div class="vf-num-head">
+          <span id="vfNumTitle">💬 Обсуждение Нумеролог PRO</span>
+          <button class="vf-num-close" type="button" onclick="vfNumClose()" aria-label="Закрыть">×</button>
+        </div>
+        <div class="vf-num-body">
+          <p class="vf-num-note">Общая лента идей и сообщений пользователей программы. Ваше сообщение увидят другие посетители. Email необязателен и никогда не публикуется.</p>
+          <div class="vf-num-status" id="vfNumStatus" role="status">Загружаем обсуждение…</div>
+          <button class="vf-num-refresh" type="button" onclick="vfNumLoad()">↻ Обновить ленту</button>
+          <div class="vf-num-list" id="vfNumList"></div>
+          <form class="vf-num-form" id="vfNumForm">
+            <label for="vfNumType">Тема сообщения</label>
+            <select id="vfNumType">
+              <option value="idea">Идея или улучшение</option>
+              <option value="bug">Сообщить об ошибке</option>
+              <option value="question">Вопрос</option>
+              <option value="praise">Похвала</option>
+            </select>
+            <label for="vfNumText">Сообщение</label>
+            <textarea id="vfNumText" maxlength="5000" minlength="3" required placeholder="Что хотелось бы улучшить в Нумеролог PRO?"></textarea>
+            <label for="vfNumEmail">Email для личного ответа (необязательно)</label>
+            <input id="vfNumEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+            <button class="vf-num-submit" id="vfNumSubmit" type="submit">Опубликовать сообщение</button>
+          </form>
+        </div>
+      </div>
+    </div>
 
-    <!-- Форма обратной связи VibeFeedback — размещена в приложении, как в Dizainer -->
-    <section id="vibefeedback-section" aria-label="Обратная связь">
-      <iframe
-        src="https://vibefeedback.pages.dev/?project=ZmJhbLXbq180zSoeZO-Hi6Pr#embed"
-        loading="lazy"
-        title="Форма обратной связи VibeFeedback"
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </section>
+    <script>
+    (() => {
+      const API = "https://vibefeedback-api.rromanov2023.workers.dev";
+      const PROJECT_ID = "ZmJhbLXbq180zSoeZO-Hi6Pr";
+      const TYPES = {idea:"Идея / улучшение",bug:"Ошибка",question:"Вопрос",praise:"Похвала"};
+      const modal = document.getElementById("vfNumModal");
+      const status = document.getElementById("vfNumStatus");
+      const list = document.getElementById("vfNumList");
+      const form = document.getElementById("vfNumForm");
+      const submit = document.getElementById("vfNumSubmit");
+      let loading = false;
+
+      window.vfNumOpen = () => {
+        modal.classList.add("open");
+        vfNumLoad();
+      };
+      window.vfNumClose = () => modal.classList.remove("open");
+      window.vfNumLoad = async () => {
+        if (loading) return;
+        loading = true;
+        status.textContent = "Загружаем обсуждение…";
+        try {
+          const response = await fetch(API + "/api/public/projects/" + encodeURIComponent(PROJECT_ID) + "/feed", {method:"GET",cache:"no-store"});
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.ok) throw new Error(result.error || "Не удалось загрузить ленту");
+          list.replaceChildren();
+          const items = Array.isArray(result.items) ? result.items : [];
+          if (!items.length) {
+            const empty = document.createElement("p");
+            empty.className = "vf-num-empty";
+            empty.textContent = "Пока нет сообщений. Станьте первым, кто предложит улучшение!";
+            list.appendChild(empty);
+          }
+          items.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "vf-num-post";
+            const head = document.createElement("div");
+            head.className = "vf-num-post-head";
+            const kind = document.createElement("span");
+            kind.className = "vf-num-kind";
+            kind.textContent = TYPES[item.type] || "Сообщение";
+            const date = document.createElement("time");
+            date.className = "vf-num-date";
+            const parsedDate = new Date(item.created_at);
+            date.textContent = Number.isNaN(parsedDate.getTime()) ? "" : parsedDate.toLocaleString("ru-RU",{dateStyle:"medium",timeStyle:"short"});
+            head.append(kind,date);
+            card.append(head);
+            const message = document.createElement("p");
+            message.className = "vf-num-text";
+            message.textContent = item.text || "";
+            card.append(message);
+            if (Array.isArray(item.replies) && item.replies.length) {
+              const replies = document.createElement("div");
+              replies.className = "vf-num-replies";
+              item.replies.forEach(reply => {
+                const entry = document.createElement("div");
+                entry.className = "vf-num-reply";
+                const author = document.createElement("strong");
+                author.textContent = reply.author || "Команда";
+                const answer = document.createElement("span");
+                answer.textContent = reply.message || "";
+                entry.append(author,answer);
+                replies.appendChild(entry);
+              });
+              card.append(replies);
+            }
+            list.appendChild(card);
+          });
+          status.textContent = items.length ? "Публичная лента пользователей Нумеролог PRO" : "";
+        } catch (error) {
+          status.textContent = "Не удалось подключиться к ленте. Попробуйте обновить её позже.";
+          console.error("VibeFeedback:", error);
+        } finally {
+          loading = false;
+        }
+      };
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const message = document.getElementById("vfNumText").value.trim();
+        const email = document.getElementById("vfNumEmail").value.trim();
+        if (message.length < 3) {
+          document.getElementById("vfNumText").focus();
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Публикуем…";
+        try {
+          const response = await fetch(API + "/api/public/projects/" + encodeURIComponent(PROJECT_ID) + "/feed", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({type:document.getElementById("vfNumType").value,text:message,email,page:location.pathname})
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || !result.ok) throw new Error(result.error || "Не удалось опубликовать сообщение");
+          document.getElementById("vfNumText").value = "";
+          document.getElementById("vfNumEmail").value = "";
+          status.textContent = "Сообщение опубликовано. Спасибо за предложение!";
+          await window.vfNumLoad();
+          status.textContent = "Сообщение опубликовано. Спасибо за предложение!";
+        } catch (error) {
+          status.textContent = error.message || "Ошибка отправки сообщения";
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Опубликовать сообщение";
+        }
+      });
+      modal.addEventListener("click", event => { if (event.target === modal) window.vfNumClose(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") window.vfNumClose(); });
+    })();
+    </script>
 </body>
 </html>
